@@ -364,6 +364,11 @@ export type SpecialtyUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type SpecialtyScalarRelationFilter = {
+  is?: Prisma.SpecialtyWhereInput
+  isNot?: Prisma.SpecialtyWhereInput
+}
+
 export type SpecialtyCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -398,11 +403,6 @@ export type SpecialtyMinOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type SpecialtyScalarRelationFilter = {
-  is?: Prisma.SpecialtyWhereInput
-  isNot?: Prisma.SpecialtyWhereInput
 }
 
 export type SpecialtyCreateNestedOneWithoutDoctorsInput = {

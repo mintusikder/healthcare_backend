@@ -51,20 +51,9 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User',
-  Session: 'Session',
-  Account: 'Account',
-  Verification: 'Verification',
-  Patient: 'Patient',
   Doctor: 'Doctor',
-  DoctorSchedule: 'DoctorSchedule',
-  Specialty: 'Specialty',
   DoctorSpecialty: 'DoctorSpecialty',
-  Appointment: 'Appointment',
-  Payment: 'Payment',
-  Prescription: 'Prescription',
-  PrescriptionItem: 'PrescriptionItem',
-  MedicalRecord: 'MedicalRecord'
+  Specialty: 'Specialty'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -81,81 +70,6 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
-
-
-export const UserScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  email: 'email',
-  emailVerified: 'emailVerified',
-  image: 'image',
-  role: 'role',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
-
-
-export const SessionScalarFieldEnum = {
-  id: 'id',
-  expiresAt: 'expiresAt',
-  token: 'token',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  ipAddress: 'ipAddress',
-  userAgent: 'userAgent',
-  userId: 'userId'
-} as const
-
-export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
-
-
-export const AccountScalarFieldEnum = {
-  id: 'id',
-  accountId: 'accountId',
-  providerId: 'providerId',
-  userId: 'userId',
-  accessToken: 'accessToken',
-  refreshToken: 'refreshToken',
-  idToken: 'idToken',
-  accessTokenExpiresAt: 'accessTokenExpiresAt',
-  refreshTokenExpiresAt: 'refreshTokenExpiresAt',
-  scope: 'scope',
-  password: 'password',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
-
-
-export const VerificationScalarFieldEnum = {
-  id: 'id',
-  identifier: 'identifier',
-  value: 'value',
-  expiresAt: 'expiresAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
-
-
-export const PatientScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  dateOfBirth: 'dateOfBirth',
-  gender: 'gender',
-  bloodGroup: 'bloodGroup',
-  phone: 'phone',
-  address: 'address',
-  emergencyContact: 'emergencyContact',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PatientScalarFieldEnum = (typeof PatientScalarFieldEnum)[keyof typeof PatientScalarFieldEnum]
 
 
 export const DoctorScalarFieldEnum = {
@@ -178,19 +92,14 @@ export const DoctorScalarFieldEnum = {
 export type DoctorScalarFieldEnum = (typeof DoctorScalarFieldEnum)[keyof typeof DoctorScalarFieldEnum]
 
 
-export const DoctorScheduleScalarFieldEnum = {
+export const DoctorSpecialtyScalarFieldEnum = {
   id: 'id',
   doctorId: 'doctorId',
-  dayOfWeek: 'dayOfWeek',
-  startTime: 'startTime',
-  endTime: 'endTime',
-  slotDuration: 'slotDuration',
-  isAvailable: 'isAvailable',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  specialtyId: 'specialtyId',
+  createdAt: 'createdAt'
 } as const
 
-export type DoctorScheduleScalarFieldEnum = (typeof DoctorScheduleScalarFieldEnum)[keyof typeof DoctorScheduleScalarFieldEnum]
+export type DoctorSpecialtyScalarFieldEnum = (typeof DoctorSpecialtyScalarFieldEnum)[keyof typeof DoctorSpecialtyScalarFieldEnum]
 
 
 export const SpecialtyScalarFieldEnum = {
@@ -206,98 +115,6 @@ export const SpecialtyScalarFieldEnum = {
 } as const
 
 export type SpecialtyScalarFieldEnum = (typeof SpecialtyScalarFieldEnum)[keyof typeof SpecialtyScalarFieldEnum]
-
-
-export const DoctorSpecialtyScalarFieldEnum = {
-  id: 'id',
-  doctorId: 'doctorId',
-  specialtyId: 'specialtyId',
-  createdAt: 'createdAt'
-} as const
-
-export type DoctorSpecialtyScalarFieldEnum = (typeof DoctorSpecialtyScalarFieldEnum)[keyof typeof DoctorSpecialtyScalarFieldEnum]
-
-
-export const AppointmentScalarFieldEnum = {
-  id: 'id',
-  patientId: 'patientId',
-  doctorId: 'doctorId',
-  appointmentDate: 'appointmentDate',
-  startsAt: 'startsAt',
-  endsAt: 'endsAt',
-  consultationType: 'consultationType',
-  status: 'status',
-  reason: 'reason',
-  meetingLink: 'meetingLink',
-  notes: 'notes',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
-
-
-export const PaymentScalarFieldEnum = {
-  id: 'id',
-  appointmentId: 'appointmentId',
-  amount: 'amount',
-  currency: 'currency',
-  method: 'method',
-  status: 'status',
-  transactionId: 'transactionId',
-  paymentReference: 'paymentReference',
-  paidAt: 'paidAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
-
-
-export const PrescriptionScalarFieldEnum = {
-  id: 'id',
-  appointmentId: 'appointmentId',
-  diagnosis: 'diagnosis',
-  instructions: 'instructions',
-  status: 'status',
-  prescribedAt: 'prescribedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PrescriptionScalarFieldEnum = (typeof PrescriptionScalarFieldEnum)[keyof typeof PrescriptionScalarFieldEnum]
-
-
-export const PrescriptionItemScalarFieldEnum = {
-  id: 'id',
-  prescriptionId: 'prescriptionId',
-  medicineName: 'medicineName',
-  dosage: 'dosage',
-  frequency: 'frequency',
-  duration: 'duration',
-  instructions: 'instructions',
-  quantity: 'quantity',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PrescriptionItemScalarFieldEnum = (typeof PrescriptionItemScalarFieldEnum)[keyof typeof PrescriptionItemScalarFieldEnum]
-
-
-export const MedicalRecordScalarFieldEnum = {
-  id: 'id',
-  patientId: 'patientId',
-  doctorId: 'doctorId',
-  title: 'title',
-  description: 'description',
-  recordType: 'recordType',
-  fileUrl: 'fileUrl',
-  recordedAt: 'recordedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type MedicalRecordScalarFieldEnum = (typeof MedicalRecordScalarFieldEnum)[keyof typeof MedicalRecordScalarFieldEnum]
 
 
 export const SortOrder = {

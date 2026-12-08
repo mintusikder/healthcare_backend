@@ -79,9 +79,9 @@ const getSingleSpecialty = async (id: string) => {
   const specialty = await prisma.specialty.findUnique({
     where: { id },
     include: {
-      doctors: {
-        include: {
-          doctor: true,
+      _count: {
+        select: {
+          doctors: true,
         },
       },
     },

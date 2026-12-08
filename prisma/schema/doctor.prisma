@@ -1,0 +1,35 @@
+model Doctor {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  licenseNumber   String   @unique
+  qualification   String?  @db.Text
+  experience      Int      @default(0)
+  bio             String?  @db.Text
+  consultationFee Decimal  @db.Decimal(10, 2)
+  phone           String?
+  clinicAddress   String?  @db.Text
+  profileImage    String?
+  isVerified      Boolean  @default(false)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  specialties DoctorSpecialty[]
+
+  @@index([isActive, isVerified])
+  @@map("doctors")
+}
+
+model DoctorSpecialty {
+  id          String   @id @default(cuid())
+  doctorId    String
+  specialtyId String
+  createdAt   DateTime @default(now())
+
+  doctor    Doctor    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  specialty Specialty @relation(fields: [specialtyId], references: [id], onDelete: Cascade)
+
+  @@unique([doctorId, specialtyId])
+  @@index([specialtyId])
+  @@map("doctor_specialties")
+}

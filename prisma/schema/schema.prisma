@@ -1,0 +1,13 @@
+// Prisma schema for the Healthcare Management Platform
+// Prisma 7 style: database connection URL is configured in prisma.config.ts.
+// Keep the Better Auth model/field names aligned with your Better Auth configuration.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+

@@ -18,72 +18,17 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
- * Model User
- * 
- */
-export type User = Prisma.UserModel
-/**
- * Model Session
- * 
- */
-export type Session = Prisma.SessionModel
-/**
- * Model Account
- * 
- */
-export type Account = Prisma.AccountModel
-/**
- * Model Verification
- * 
- */
-export type Verification = Prisma.VerificationModel
-/**
- * Model Patient
- * 
- */
-export type Patient = Prisma.PatientModel
-/**
  * Model Doctor
  * 
  */
 export type Doctor = Prisma.DoctorModel
-/**
- * Model DoctorSchedule
- * 
- */
-export type DoctorSchedule = Prisma.DoctorScheduleModel
-/**
- * Model Specialty
- * 
- */
-export type Specialty = Prisma.SpecialtyModel
 /**
  * Model DoctorSpecialty
  * 
  */
 export type DoctorSpecialty = Prisma.DoctorSpecialtyModel
 /**
- * Model Appointment
+ * Model Specialty
  * 
  */
-export type Appointment = Prisma.AppointmentModel
-/**
- * Model Payment
- * 
- */
-export type Payment = Prisma.PaymentModel
-/**
- * Model Prescription
- * 
- */
-export type Prescription = Prisma.PrescriptionModel
-/**
- * Model PrescriptionItem
- * 
- */
-export type PrescriptionItem = Prisma.PrescriptionItemModel
-/**
- * Model MedicalRecord
- * 
- */
-export type MedicalRecord = Prisma.MedicalRecordModel
+export type Specialty = Prisma.SpecialtyModel

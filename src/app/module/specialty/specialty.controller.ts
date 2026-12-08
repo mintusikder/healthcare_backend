@@ -1,5 +1,3 @@
-
-import { Request, Response } from "express";
 import { SpecialtyService } from "./specialty.service";
 import asyncHandler from "../../../middlewares/asyncHandler";
 import sendResponse from "../../../utils/sendResponse";
