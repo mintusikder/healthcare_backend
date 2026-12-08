@@ -1,5 +1,6 @@
 import express, { Application, Request, Response } from "express";
 import { prisma } from "./app/lib/prisma";
+import { indexRouter } from "./app/routes";
 
 export const app: Application = express();
 
@@ -8,7 +9,8 @@ app.use(express.urlencoded({ extended: true }));
 
 // Middleware to parse JSON bodies
 app.use(express.json());
-
+// Specialty API
+app.use("/api/v1", indexRouter);
 // Basic route
 // app.get('/', (req: Request, res: Response) => {
 //   res.send('Hello, TypeScript + Express!');
