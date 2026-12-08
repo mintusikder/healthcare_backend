@@ -1,7 +1,7 @@
 import express, { Application, Request, Response } from "express";
 import { prisma } from "./app/lib/prisma";
 import { indexRouter } from "./app/routes";
-
+import globalErrorHandler from "./middlewares/globalErrorHandler";
 export const app: Application = express();
 
 // Enable URL-encoded form data parsing
@@ -11,6 +11,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // Specialty API
 app.use("/api/v1", indexRouter);
+// Global Error Handler — সব Route-এর পরে
+app.use(globalErrorHandler);
 // Basic route
 // app.get('/', (req: Request, res: Response) => {
 //   res.send('Hello, TypeScript + Express!');

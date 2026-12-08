@@ -1,149 +1,83 @@
 
 import { Request, Response } from "express";
 import { SpecialtyService } from "./specialty.service";
+import asyncHandler from "../../../middlewares/asyncHandler";
+import sendResponse from "../../../utils/sendResponse";
 
-const getErrorMessage = (error: unknown, fallback: string) =>
-  error instanceof Error ? error.message : fallback;
-
-const createSpecialty = async (req: Request, res: Response) => {
-  try {
-    const result = await SpecialtyService.createSpecialty(req.body);
-
-    res.status(201).json({
-      success: true,
-      message: "Specialty created successfully",
-      data: result,
-    });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: getErrorMessage(error, "Failed to create specialty"),
-    });
+const getRequiredParam = (
+  value: string | string[] | undefined,
+  name: string
+) => {
+  if (typeof value !== "string") {
+    throw new Error(`Invalid ${name}`);
   }
+
+  return value;
 };
+
+// Create Specialty
+const createSpecialty = asyncHandler(async (req, res) => {
+  const result = await SpecialtyService.createSpecialty(req.body);
+
+  sendResponse(res, 201, result, "Specialty created successfully");
+});
 
 // Get All Specialties
-const getAllSpecialties = async (req: Request, res: Response) => {
-  try {
-    const searchTerm = req.query.searchTerm as string | undefined;
+const getAllSpecialties = asyncHandler(async (req, res) => {
+  const searchTerm = req.query.searchTerm as string | undefined;
 
-    const isActiveQuery = req.query.isActive;
-    const isActive =
-      isActiveQuery === "true"
-        ? true
-        : isActiveQuery === "false"
-          ? false
-          : undefined;
+  const isActiveQuery = req.query.isActive;
 
-    const result = await SpecialtyService.getAllSpecialties({
-      searchTerm,
-      isActive,
-    });
+  const isActive =
+    isActiveQuery === "true"
+      ? true
+      : isActiveQuery === "false"
+        ? false
+        : undefined;
 
-    res.status(200).json({
-      success: true,
-      message: "Specialties retrieved successfully",
-      data: result,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: getErrorMessage(error, "Failed to retrieve specialties"),
-    });
-  }
-};
+  const result = await SpecialtyService.getAllSpecialties({
+    searchTerm,
+    isActive,
+  });
+
+  sendResponse(res, 200, result, "Specialties retrieved successfully");
+});
 
 // Get Single Specialty
-const getSingleSpecialty = async (
-  req: Request<{ id: string }>,
-  res: Response
-) => {
-  try {
-    const { id } = req.params;
+const getSingleSpecialty = asyncHandler(async (req, res) => {
+  const id = getRequiredParam(req.params.id, "specialty id");
 
-    const result = await SpecialtyService.getSingleSpecialty(id);
+  const result = await SpecialtyService.getSingleSpecialty(id);
 
-    res.status(200).json({
-      success: true,
-      message: "Specialty retrieved successfully",
-      data: result,
-    });
-  } catch (error) {
-    res.status(404).json({
-      success: false,
-      message: getErrorMessage(error, "Specialty not found"),
-    });
-  }
-};
+  sendResponse(res, 200, result, "Specialty retrieved successfully");
+});
 
 // Get Specialty By Slug
-const getSpecialtyBySlug = async (
-  req: Request<{ slug: string }>,
-  res: Response
-) => {
-  try {
-    const { slug } = req.params;
+const getSpecialtyBySlug = asyncHandler(async (req, res) => {
+  const slug = getRequiredParam(req.params.slug, "specialty slug");
 
-    const result = await SpecialtyService.getSpecialtyBySlug(slug);
+  const result = await SpecialtyService.getSpecialtyBySlug(slug);
 
-    res.status(200).json({
-      success: true,
-      message: "Specialty retrieved successfully",
-      data: result,
-    });
-  } catch (error) {
-    res.status(404).json({
-      success: false,
-      message: getErrorMessage(error, "Specialty not found"),
-    });
-  }
-};
+  sendResponse(res, 200, result, "Specialty retrieved successfully");
+});
 
 // Update Specialty
-const updateSpecialty = async (
-  req: Request<{ id: string }>,
-  res: Response
-) => {
-  try {
-    const { id } = req.params;
+const updateSpecialty = asyncHandler(async (req, res) => {
+  const id = getRequiredParam(req.params.id, "specialty id");
 
-    const result = await SpecialtyService.updateSpecialty(id, req.body);
+  const result = await SpecialtyService.updateSpecialty(id, req.body);
 
-    res.status(200).json({
-      success: true,
-      message: "Specialty updated successfully",
-      data: result,
-    });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: getErrorMessage(error, "Failed to update specialty"),
-    });
-  }
-};
+  sendResponse(res, 200, result, "Specialty updated successfully");
+});
 
 // Delete Specialty
-const deleteSpecialty = async (
-  req: Request<{ id: string }>,
-  res: Response
-) => {
-  try {
-    const { id } = req.params;
+const deleteSpecialty = asyncHandler(async (req, res) => {
+  const id = getRequiredParam(req.params.id, "specialty id");
 
-    const result = await SpecialtyService.deleteSpecialty(id);
+  const result = await SpecialtyService.deleteSpecialty(id);
 
-    res.status(200).json({
-      success: true,
-      message: "Specialty deleted successfully",
-      data: result,
-    });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: getErrorMessage(error, "Failed to delete specialty"),
-    });
-  }
-};
+  sendResponse(res, 200, result, "Specialty deleted successfully");
+});
 
 export const SpecialtyController = {
   createSpecialty,
